@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment configurations with passwords
+.env
+*.env
+.env.local
+.env.production.local
+
+# Compiled C++ binaries and build artifacts
+*.exe
+*.o
+*.out
+backend/routing
+backend/routing.exe
+
+# Build directories
+dist/
+build/
+frontend/dist/
+
+# System and editor caches
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc

@@ -1,0 +1,35 @@
+# Node dependencies (MUST NEVER BE COMMITTED)
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment files containing passwords & credentials
+.env
+backend/.env
+frontend/.env
+*.env
+*.env.local
+
+# Compiled binaries
+*.exe
+*.o
+*.out
+backend/routing.exe
+backend/routing
+
+# Build outputs
+dist/
+frontend/dist/
+build/
+
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
