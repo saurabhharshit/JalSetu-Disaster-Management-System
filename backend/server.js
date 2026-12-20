@@ -114,7 +114,7 @@ app.patch('/api/sos/:id/status', async (req, res) => {
         const { status, adminKey } = req.body;
 
         // Define secret passcode (in production, set process.env.CONTROL_ROOM_KEY in your .env file)
-        const CONTROL_ROOM_KEY = process.env.CONTROL_ROOM_KEY || '0410';
+        const CONTROL_ROOM_KEY = process.env.CONTROL_ROOM_KEY;
 
         // 🔒 Verify Operator Passcode
         if (!adminKey || adminKey !== CONTROL_ROOM_KEY) {
@@ -150,7 +150,7 @@ app.delete('/api/sos/:id', async (req, res) => {
         const { id } = req.params;
         const { adminKey } = req.body;
 
-        const CONTROL_ROOM_KEY = process.env.CONTROL_ROOM_KEY || '1234';
+        const CONTROL_ROOM_KEY = process.env.CONTROL_ROOM_KEY;
 
         if (!adminKey || adminKey !== CONTROL_ROOM_KEY) {
             return res.status(401).json({ 

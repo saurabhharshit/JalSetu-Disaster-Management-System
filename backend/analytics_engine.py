@@ -3,14 +3,17 @@ import pandas as pd
 import numpy as np
 import subprocess
 import os
+from dotenv import load_dotenv
 import sys
 import time
 
+load_dotenv()
+
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'harsh@2005',  # replace with your local MySQL password
-    'database': 'jalsetu_db',
+    'host': os.getenv('MYSQL_HOST', '127.0.0.1'),
+    'user': os.getenv('MYSQL_USER', 'root'),
+    'password': os.getenv('MYSQL_PASSWORD'),
+    'database': os.getenv('MYSQL_DATABASE', 'jalsetu_db'),
     'port': 3306
 }
 

@@ -1,6 +1,8 @@
 import mysql.connector
 import time
 import random
+import os
+from dotenv import load_dotenv
 from datetime import datetime
 import socketio
 
@@ -17,12 +19,14 @@ def connect_socket():
 
 connect_socket()
 
+load_dotenv()
+
 # Database Configuration (Fixed for local host execution)
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'harsh@2005',  # replace with your local MySQL password
-    'database': 'jalsetu_db',
+    'host': os.getenv('MYSQL_HOST', '127.0.0.1'),
+    'user': os.getenv('MYSQL_USER', 'root'),
+    'password': os.getenv('MYSQL_PASSWORD'),
+    'database': os.getenv('MYSQL_DATABASE', 'jalsetu_db'),
     'port': 3306
 }
 
