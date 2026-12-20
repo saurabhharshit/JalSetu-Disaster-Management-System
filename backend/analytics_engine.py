@@ -81,7 +81,7 @@ def analyze_and_route():
 
     # 2. Call the high-performance C++ router engine
     binary_path = get_routing_binary()
-    cmd = [binary_path] + [str(status) for status in blocked_status]
+    cmd = [binary_path, "0", "4"] + [str(status) for status in blocked_status]
 
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
