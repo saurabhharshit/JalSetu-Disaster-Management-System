@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import io from 'socket.io-client';
+import { io } from 'socket.io-client';
 import axios from 'axios';
 import SosForm from './SosForm';
 import { ShieldAlert, MapPin, Radio, Activity, CheckCircle, ExternalLink, CheckCircle2 } from 'lucide-react';
 import FloodMap from './FloodMap';
 
 // Connect to our running Node backend gateway
-//const socket = io('http://localhost:5000');
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
+const socket = io(BACKEND_URL);
 // Quick mapping dictionary matching your MySQL geo_nodes IDs
 const nodeNameMap = {
     '0': 'Dheng Bridge Gauge',
